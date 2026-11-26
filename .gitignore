@@ -4,3 +4,4 @@ __pycache__/
 downloads/
 clips/
 .DS_Store
+.env
