@@ -1,14 +1,8 @@
-# Conveyor Sorter (Pygame)
+# YouTube Clipper
 
-Simple small game where items travel on a conveyor belt and you sort them into WORKING or DEFECT bins.
+Pipeline for a YouTube clipping channel: pull source videos, cut clips, publish.
 
-Controls
-- LEFT arrow: sort into WORKING bin (left)
-- RIGHT arrow: sort into DEFECT bin (right)
-- ESC: quit
-
-Run (macOS / zsh)
-1. Create a Python virtual environment (recommended):
+## Setup
 
 ```bash
 python3 -m venv .venv
@@ -16,12 +10,16 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-2. Run the game:
+FFmpeg must be installed (`brew install ffmpeg` on macOS) so yt-dlp can merge and cut video.
+
+## Step 1: download (yt-dlp)
 
 ```bash
-python3 "sorter game.py"
+# whole video
+python -m clipper.download "https://www.youtube.com/watch?v=VIDEO_ID"
+
+# only a section (faster: downloads just that part)
+python -m clipper.download "https://www.youtube.com/watch?v=VIDEO_ID" --start 1:30 --end 2:15
 ```
 
-Notes
-- If Pygame fails to install, make sure you have pip and a working Python 3 installation.
-- The game file is `sorter game.py` in this folder.
+Files land in `downloads/` with a matching `.info.json` (title, channel, duration...) for later steps.

@@ -1,13 +1,6 @@
 __pycache__/
-.venv/
-venv/
 *.pyc
-*.pyo
-*.pyd
-env/
-build/
-dist/
-*.egg-info/
-highscore.txt
-*.swp
+.venv/
+downloads/
+clips/
 .DS_Store
